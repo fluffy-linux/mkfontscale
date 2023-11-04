@@ -971,6 +971,10 @@ doDirectory(const char *dirname_given, int numEncodings, ListPtr encodingsToDo)
                 char *s;
 
                 s = malloc(l - 10);
+                if (s == NULL) {
+                    fprintf(stderr, "Couldn't allocate xlfd name\n");
+                    exit(1);
+                }
                 memcpy(s, xlfd_name, l - 11);
                 s[l - 11] = '\0';
                 xlfd = listCons(s, xlfd);
