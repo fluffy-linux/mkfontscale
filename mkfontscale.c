@@ -267,6 +267,7 @@ main(int argc, char **argv)
             exit(0);
         }
         else {
+            fprintf(stderr, "%s: Unknown argument: %s\n\n", argv[0], argv[argn]);
             usage();
         }
     }
