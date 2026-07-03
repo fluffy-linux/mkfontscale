@@ -54,7 +54,8 @@ endif
 
 # Checks for system functions / libraries
 conf.set('HAVE_VASPRINTF',
-         cc.has_function('vasprintf', args: system_extensions) ? '1' : false)
+         cc.has_function('vasprintf', args: system_extensions,
+                         prefix: '#include <stdio.h>') ? '1' : false)
 
 # Checks for pkg-config packages
 dep_fontenc  = dependency('fontenc', required: true)
